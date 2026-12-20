@@ -1,0 +1,38 @@
+[
+  {
+    "id": "04cf2bbc-ea5f-4b9b-98c0-08cdcf59ed0d",
+    "name": "Pasta",
+    "cuisine": "Italian",
+    "difficulty": "easy",
+    "cookingTime": 25,
+    "createdAt": "2026-12-20T14:28:55.629Z",
+    "updatedAt": "2026-12-20T14:30:22.944Z"
+  },
+  {
+    "id": "a1b2c3d4-0001-4a5b-8c6d-1e2f3a4b5c01",
+    "name": "Beshbarmak",
+    "cuisine": "Kazakh",
+    "difficulty": "hard",
+    "cookingTime": 180,
+    "createdAt": "2026-12-20T15:00:00.000Z",
+    "updatedAt": "2026-12-20T15:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0002-4a5b-8c6d-1e2f3a4b5c02",
+    "name": "Margherita Pizza",
+    "cuisine": "Italian",
+    "difficulty": "medium",
+    "cookingTime": 45,
+    "createdAt": "2026-12-20T15:05:00.000Z",
+    "updatedAt": "2026-12-20T15:05:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-0003-4a5b-8c6d-1e2f3a4b5c03",
+    "name": "Pad Thai",
+    "cuisine": "Thai",
+    "difficulty": "medium",
+    "cookingTime": 35,
+    "createdAt": "2026-12-20T15:10:00.000Z",
+    "updatedAt": "2026-12-20T15:10:00.000Z"
+  }
+]
