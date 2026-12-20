@@ -1,0 +1,134 @@
+{
+  "info": {
+    "name": "Assignment 1 - Recipes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "recipeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. GET / (API info)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      }
+    },
+    {
+      "name": "2. GET /api/recipes (list)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      }
+    },
+    {
+      "name": "2b. GET /api/recipes?difficulty=EASY (filter)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes?difficulty=EASY",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes"],
+          "query": [{ "key": "difficulty", "value": "EASY" }]
+        }
+      }
+    },
+    {
+      "name": "3. POST /api/recipes (create)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('recipeId', pm.response.json().data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Plov\",\n  \"cuisine\": \"Uzbek\",\n  \"difficulty\": \"medium\",\n  \"cookingTime\": 90\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      }
+    },
+    {
+      "name": "4. GET /api/recipes/:id (get one)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/recipes/{{recipeId}}", "host": ["{{baseUrl}}"], "path": ["api", "recipes", "{{recipeId}}"] }
+      }
+    },
+    {
+      "name": "5. PUT /api/recipes/:id (replace)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Plov Deluxe\",\n  \"cuisine\": \"Uzbek\",\n  \"difficulty\": \"hard\",\n  \"cookingTime\": 120\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/recipes/{{recipeId}}", "host": ["{{baseUrl}}"], "path": ["api", "recipes", "{{recipeId}}"] }
+      }
+    },
+    {
+      "name": "6. PATCH /api/recipes/:id (partial update)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"cookingTime\": 100\n}" },
+        "url": { "raw": "{{baseUrl}}/api/recipes/{{recipeId}}", "host": ["{{baseUrl}}"], "path": ["api", "recipes", "{{recipeId}}"] }
+      }
+    },
+    {
+      "name": "7. DELETE /api/recipes/:id (delete, 204)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/recipes/{{recipeId}}", "host": ["{{baseUrl}}"], "path": ["api", "recipes", "{{recipeId}}"] }
+      }
+    },
+    {
+      "name": "ERROR 1. Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{ \"name\": \"Broken\", " },
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      }
+    },
+    {
+      "name": "ERROR 2. Validation error (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"difficulty\": \"later\",\n  \"cookingTime\": -5\n}" },
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      }
+    },
+    {
+      "name": "ERROR 3. Record not found (404)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/00000000-0000-0000-0000-000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "recipes", "00000000-0000-0000-0000-000000000000"]
+        }
+      }
+    },
+    {
+      "name": "ERROR 4. Unsupported method (405)",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/recipes", "host": ["{{baseUrl}}"], "path": ["api", "recipes"] }
+      }
+    }
+  ]
+}
